@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #1A73E8;
+  --primary-dark: #174EA6;
+  --primary-light: #E8F0FE;
+
+  --secondary: #34A853;
+  --accent: #FBBC05;
+  --error: #EA4335;
+  --warning: #FBBC05;
+  --info: #1A73E8;
+
+  --background: #FFFFFF;
+  --surface: #F8F9FA;
+  --surface-hover: #F1F3F4;
+  --text: #202124;
+  --text-secondary: #5F6368;
+  --text-tertiary: #80868B;
+  --border: #DADCE0;
+
+  --emergency-bg: #FEF7F7;
+  --emergency-text: #B31412;
+  --emergency-accent: #D93025;
+
+  --shadow-sm: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --shadow-md: 0 1px 3px 0 rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
+  --shadow-lg: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+  --navbar-height: 4.5rem;
+  --navbar-height-mobile: 4rem;
+}
+
+[data-theme='dark'] {
+  --background: #121212;
+  --surface: #1E1E1E;
+  --surface-hover: #2D2D2D;
+  --text: #F1F3F4;
+  --text-secondary: #BDC1C6;
+  --text-tertiary: #9AA0A6;
+  --border: #3C4043;
+}
+
+.high-contrast {
+  --background: #000000 !important;
+  --surface: #000000 !important;
+  --text: #FFFF00 !important;
+  --text-secondary: #FFFF00 !important;
+  --text-tertiary: #FFFF00 !important;
+  --primary: #FFFF00 !important;
+  --border: #FFFF00 !important;
+  --emergency-bg: #000000 !important;
+  --emergency-text: #FF0000 !important;
+  --shadow-sm: none !important;
+  --shadow-md: none !important;
+  --shadow-lg: none !important;
+}
+
+.high-contrast * {
+  border-color: #FFFF00 !important;
+  background-color: transparent !important;
+  color: #FFFF00 !important;
+  box-shadow: none !important;
+}
+
+.high-contrast button,
+.high-contrast a {
+  outline: 2px solid #FFFF00 !important;
+  background-color: #000000 !important;
+}
+
+[data-reduced-motion='true'] * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+.font-size-lg {
+  font-size: 1.15rem !important;
+}
+
+.font-size-xl {
+  font-size: 1.35rem !important;
+}
+
+.font-size-lg h1 {
+  font-size: 3.5rem !important;
+}
+
+.font-size-xl h1 {
+  font-size: 4rem !important;
+}
+
+.font-size-lg p,
+.font-size-lg span,
+.font-size-lg div {
+  font-size: 1.15rem !important;
+}
+
+.font-size-xl p,
+.font-size-xl span,
+.font-size-xl div {
+  font-size: 1.35rem !important;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-2 rounded-full font-medium transition-all gap-2 shadow-sm;
+  }
+
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-blue-600 border border-blue-200 hover:bg-blue-50 hover:border-blue-600 active:scale-95;
+  }
+
+  .card {
+    @apply bg-[var(--background)] rounded-xl p-6 border border-[var(--border)] transition-all;
+  }
+
+  .glass-morphism {
+    @apply backdrop-blur-md bg-white/80 border border-white/20;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+body {
+  @apply text-[var(--text)] bg-[var(--background)] font-sans antialiased transition-colors duration-300;
+  padding-top: var(--navbar-height);
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: var(--navbar-height-mobile);
+  }
+}
+
+/* Custom indicator for low bandwidth mode */
+.low-bandwidth-mode {
+  filter: grayscale(1);
+}
+
+.low-bandwidth-mode img {
+  display: none !important;
+}
+
+/* Skip Link styling */
+.skip-link {
+  @apply absolute -top-20 left-4 z-[100] bg-blue-600 text-white px-4 py-2 rounded-lg transition-all focus:top-4;
+}
